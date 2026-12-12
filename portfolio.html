@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Portfolio</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+<body>
+
+<div id="portfolio"></div>
+
+<script>
+
+const data=
+JSON.parse(
+localStorage.getItem(
+"portfolioData"
+));
+
+let projectHTML="";
+
+data.projects.forEach(p=>{
+
+projectHTML+=`
+
+<div class="card">
+
+<img src="${p.image}">
+
+<div class="content">
+
+<h3>${p.title}</h3>
+
+<p>${p.description}</p>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById("portfolio")
+.innerHTML=`
+
+<section class="hero">
+
+<img class="pfp"
+src="${data.profilePic}">
+
+<h1>${data.name}</h1>
+
+<h3>${data.profession}</h3>
+
+<p>${data.about}</p>
+
+</section>
+
+<section>
+
+<h2>Projects</h2>
+
+<div class="grid">
+
+${projectHTML}
+
+</div>
+
+</section>
+
+<section class="socials">
+
+<a href="${data.youtube}">
+<i class="fab fa-youtube"></i>
+</a>
+
+<a href="${data.discord}">
+<i class="fab fa-discord"></i>
+</a>
+
+<a href="${data.github}">
+<i class="fab fa-github"></i>
+</a>
+
+<a href="${data.instagram}">
+<i class="fab fa-instagram"></i>
+</a>
+
+<a href="${data.linkedin}">
+<i class="fab fa-linkedin"></i>
+</a>
+
+</section>
+
+`;
+
+</script>
+
+</body>
+</html>

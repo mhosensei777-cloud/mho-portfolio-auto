@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+
+if(!localStorage.getItem("loggedIn")){
+window.location="login.html";
+}
+
+</script>
+
+<div class="container">
+
+<h1>Create Portfolio</h1>
+
+<input id="name"
+placeholder="Name">
+
+<input id="profession"
+placeholder="Profession">
+
+<textarea id="about"
+placeholder="About You">
+</textarea>
+
+<label>Profile Picture</label>
+
+<input
+type="file"
+id="pfp">
+
+<input
+id="youtube"
+placeholder="YouTube Link">
+
+<input
+id="discord"
+placeholder="Discord Link">
+
+<input
+id="github"
+placeholder="GitHub Link">
+
+<input
+id="instagram"
+placeholder="Instagram Link">
+
+<input
+id="linkedin"
+placeholder="LinkedIn Link">
+
+<div id="projects"></div>
+
+<button onclick="addProject()">
++ Add Project
+</button>
+
+<button onclick="savePortfolio()">
+Create Portfolio
+</button>
+
+</div>
+
+<script>
+
+let projects=[];
+
+function addProject(){
+
+const project=document.createElement("div");
+
+project.innerHTML=`
+
+<input class="title"
+placeholder="Project Title">
+
+<input class="image"
+placeholder="Image URL">
+
+<textarea class="desc"
+placeholder="Description">
+</textarea>
+
+`;
+
+document
+.getElementById("projects")
+.appendChild(project);
+
+}
+
+function savePortfolio(){
+
+const allProjects=[];
+
+document
+.querySelectorAll(".title")
+.forEach((e,index)=>{
+
+allProjects.push({
+
+title:e.value,
+
+image:document
+.querySelectorAll(".image")[index]
+.value,
+
+description:document
+.querySelectorAll(".desc")[index]
+.value
+
+});
+
+});
+
+const file=
+document.getElementById("pfp")
+.files[0];
+
+const reader=
+new FileReader();
+
+reader.onload=function(){
+
+const data={
+
+name:
+document
+.getElementById("name")
+.value,
+
+profession:
+document
+.getElementById(
+"profession")
+.value,
+
+about:
+document
+.getElementById(
+"about")
+.value,
+
+profilePic:
+reader.result,
+
+youtube:
+document
+.getElementById(
+"youtube")
+.value,
+
+discord:
+document
+.getElementById(
+"discord")
+.value,
+
+github:
+document
+.getElementById(
+"github")
+.value,
+
+instagram:
+document
+.getElementById(
+"instagram")
+.value,
+
+linkedin:
+document
+.getElementById(
+"linkedin")
+.value,
+
+projects:
+allProjects
+
+};
+
+localStorage.setItem(
+"portfolioData",
+JSON.stringify(data)
+);
+
+location.href=
+"portfolio.html";
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+addProject();
+
+</script>
+
+</body>
+</html>
